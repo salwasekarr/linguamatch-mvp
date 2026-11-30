@@ -164,7 +164,6 @@ function paint() {
 function showQ() {
   const L = cur(), k = phase === 0 ? "a" : "b";
   $("q").textContent = L.q[qIdx[k] % L.q.length];
-  const qe = $("q"); qe.classList.remove("baru"); void qe.offsetWidth; qe.classList.add("baru");
   $("qInfo").textContent = "Topik dalam " + L.name + " · " + (qIdx[k] % L.q.length + 1) + "/" + L.q.length;
 }
 function beep() {
