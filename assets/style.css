@@ -1,0 +1,38 @@
+/* LinguaMatch MVP: shared styles
+   Warna dari identitas LinguaMatch: merah, kuning, hijau di atas abu hangat; font Poppins */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F5,#151515);--card:light-dark(#FBFBF8,#202020);--ink:light-dark(#1A1A1A,#F2F2EE);--soft:light-dark(#555555,#B9B9B4);
+--line:light-dark(#E2E2E2,#333333);--red:#D74353;--yellow:#FAD847;--green:#009246;--hl:light-dark(#FDEFB2,#4A4220)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',Arial,sans-serif;overflow-x:clip}
+.flag{height:10px;background:linear-gradient(var(--red) 0 33%,var(--yellow) 33% 66%,var(--green) 66%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{font-weight:700;font-size:24px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:10px;letter-spacing:-.3px}
+nav .brand span{color:var(--green)}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+nav .links a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+section{padding:clamp(28px,5vw,64px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--green);border-color:var(--green);color:#FBFBF8}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.off{opacity:.45;pointer-events:none}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.ph{background:var(--hl);padding:2px 8px;border-radius:6px;font-weight:600;white-space:nowrap;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:700;margin-bottom:10px}
+.n1{background:var(--yellow);color:#1A1A1A}.n2{background:var(--green);color:#FBFBF8}.n3{background:var(--red);color:#FBFBF8}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:5px 0}
+footer{padding:28px 0 40px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

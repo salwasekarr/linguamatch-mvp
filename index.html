@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinguaMatch</title>
+<meta name="description" content="Solusi belajar bahasa asing tanpa takut salah. Ngobrol gantian bareng native speaker.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/linguamatch-ikon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/linguamatch-ikon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:clamp(16px,3vw,40px)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .lead{font-size:18px;color:var(--soft);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.scene{width:100%;height:auto;display:block}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.partner{background:var(--green);color:#FBFBF8}
+.partner .soft{color:#DDEFE5}
+.partner .ph{background:#FDEFB2;color:#1A1A1A}
+.partner .btn{background:#FBFBF8;color:#1A1A1A;border-color:#FBFBF8}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="38"><b class="wm">Lingua<span>Match</span></b></a>
+    <div class="links"><a href="#cara">Cara kerja</a><a href="#aman">Keamanan</a><a href="#partner">For international students</a><a href="sesi.html">Halaman sesi</a></div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <h1>Solusi belajar bahasa asing tanpa takut salah</h1>
+      <p class="lead">Kamu bakal dipasangin sama native speaker yang lagi belajar bahasa Indonesia. Ngobrolnya gantian: 10 menit pakai bahasa yang kamu pelajari, 10 menit pakai bahasa Indonesia.</p>
+      <div class="cta">
+        <span data-link="daftar" data-class="btn primary" data-text="Daftar gratis">Daftar gratis</span>
+        <a class="btn" href="sesi.html">Lihat halaman sesi</a>
+      </div>
+      <p class="soft" style="margin-top:14px;font-size:14px">Masih tahap uji coba, khusus umur 18+. Kuotanya terbatas, ya.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 480 360" role="img" aria-label="Dua orang ngobrol bergantian: balon bahasa Inggris hijau dan balon bahasa Indonesia merah, dengan timer 10 menit di tengah">
+      <rect x="20" y="30" width="440" height="300" rx="28" fill="var(--card)" stroke="var(--line)"/>
+      <g>
+        <rect x="52" y="64" width="230" height="78" rx="18" fill="#009246"/>
+        <path d="M80 142 l-10 24 l34 -24z" fill="#009246"/>
+        <text x="72" y="96" fill="#FBFBF8" font-family="Poppins,Arial" font-size="15" font-weight="600">EN · Kamu latihan</text>
+        <text x="72" y="122" fill="#FBFBF8" font-family="Poppins,Arial" font-size="14">“Any plans this weekend?”</text>
+      </g>
+      <g>
+        <rect x="198" y="210" width="230" height="78" rx="18" fill="#D74353"/>
+        <path d="M400 288 l10 24 l-34 -24z" fill="#D74353"/>
+        <text x="218" y="242" fill="#FBFBF8" font-family="Poppins,Arial" font-size="15" font-weight="600">ID · Partner latihan</text>
+        <text x="218" y="268" fill="#FBFBF8" font-family="Poppins,Arial" font-size="14">“Makanan favoritmu apa?”</text>
+      </g>
+      <g>
+        <circle cx="360" cy="112" r="50" fill="#FAD847"/>
+        <circle cx="360" cy="112" r="50" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-dasharray="157 314" transform="rotate(-90 360 112)"/>
+        <text x="360" y="120" text-anchor="middle" fill="#1A1A1A" font-family="Poppins,Arial" font-size="22" font-weight="700">10:00</text>
+      </g>
+      <g>
+        <circle cx="96" cy="250" r="34" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="96" y="256" text-anchor="middle" fill="var(--soft)" font-family="Poppins,Arial" font-size="13">ganti</text>
+        <text x="96" y="274" text-anchor="middle" fill="var(--soft)" font-family="Poppins,Arial" font-size="13">giliran</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="cara" class="band">
+  <div class="wrap">
+    <h2>Cara kerja</h2>
+    <div class="grid3">
+      <div class="card"><span class="num n1">1</span><h3>Daftar</h3><p class="soft">Isi form singkat: mau latihan bahasa apa, level kamu, hal yang kamu suka, sama jadwal kosongmu.</p></div>
+      <div class="card"><span class="num n2">2</span><h3>Dapat partner</h3><p class="soft">Kami cariin partner yang cocok, terus jadwal dan link Google Meet-nya dikirim lewat WhatsApp.</p></div>
+      <div class="card"><span class="num n3">3</span><h3>Ngobrol 20 menit</h3><p class="soft">Buka halaman sesi, di situ ada timer dan ide topik obrolan. Tinggal ngobrol gantian, masing-masing 10 menit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>Kenapa pakai LinguaMatch?</h2>
+      <ul class="clean">
+        <li><b>Nggak perlu malu:</b> cukup suara aja, kamera boleh mati.</li>
+        <li><b>Nggak bingung mau ngomong apa:</b> topiknya udah disiapin.</li>
+        <li><b>Sama-sama dapat giliran:</b> timer bikin waktunya kebagi rata.</li>
+        <li><b>Gratis selama masa uji coba.</b></li>
+      </ul>
+    </div>
+    <div id="aman" class="card">
+      <h2 style="font-size:24px">Biar tetap aman</h2>
+      <ul class="clean">
+        <li>Cuma buat mahasiswa umur 18+, dicek menggunakan KTM.</li>
+        <li>Kalau nggak nyaman, kamu bebas keluar kapan aja.</li>
+        <li>Ketemu partner yang nggak sopan? Laporin aja lewat <span data-link="lapor" data-text="form laporan">form laporan</span>, nanti kami tindak lanjuti maksimal 24 jam.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="partner" class="partner">
+  <div class="wrap grid2" lang="en">
+    <div>
+      <h2>For international students</h2>
+      <p>Want to practise your Bahasa Indonesia with a local? Join our free pilot. You chat for 10 minutes in your language to help an ITS student, then switch to Indonesian for the next 10.</p>
+      <p class="soft">Voice is enough, camera’s up to you. Each session takes about 20 minutes, whenever works for you.</p>
+    </div>
+    <div style="display:flex;align-items:center">
+      <span data-link="daftar" data-class="btn" data-text="Join the pilot">Join the pilot</span>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Yang sering ditanyain</h2>
+    <details><summary>Uji cobanya berapa lama?</summary><p>Kurang lebih 2 minggu. Seminggu 2 kali sesi, tiap sesi sekitar 20 menit.</p></details>
+    <details><summary>Harus nyalain kamera nggak?</summary><p>Nggak harus. Pakai suara aja juga boleh.</p></details>
+    <details><summary>Bisa latihan bahasa apa aja?</summary><p>Tergantung partner yang ada. Paling banyak sih bahasa Inggris, tukeran sama bahasa Indonesia.</p></details>
+    <details><summary>Siapa yang bikin LinguaMatch?</summary><p>Kami Kelompok 7 dari mata kuliah Design Thinking ITS. Web ini versi awal (MVP) buat uji coba.</p></details>
+    <p style="margin-top:18px">Masih ada yang mau ditanyain? Chat kami aja lewat <span data-link="kontak" data-text="WhatsApp">WhatsApp</span>.</p>
+  </div>
+</section>
+
+<div class="wrap"><footer>LinguaMatch · MVP Kelompok 7 Design Thinking ITS · Uji coba terbatas</footer></div>
+<script src="assets/config.js"></script>
+<script src="assets/links.js"></script>
+</body>
+</html>

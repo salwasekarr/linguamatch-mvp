@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesi LinguaMatch</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/linguamatch-ikon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/linguamatch-ikon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<style>
+/* VOICE: friendly, calm, encouraging; a practice room, not a dashboard
+   IDEA: a conversation "turn card" like a debate timer that hands the floor across
+   PICTURE: the big turn timer, coloured by whose language is speaking now
+   COLOUR and TYPE: LinguaMatch flag colours (red, yellow, green) on warm grey; Poppins
+   LAYOUT: timer + topic as one column, tools beside it; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F5,#151515);--card:light-dark(#FBFBF8,#202020);--ink:light-dark(#1A1A1A,#F2F2EE);--soft:light-dark(#555555,#B9B9B4);
+--line:light-dark(#E2E2E2,#333333);--red:#D74353;--yellow:#FAD847;--green:#009246;--hl:light-dark(#FDEFB2,#4A4220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Poppins',Arial,sans-serif;overflow-x:clip}
+.flag{height:10px;background:linear-gradient(var(--red) 0 33%,var(--yellow) 33% 66%,var(--green) 66%)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:20px max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.05;text-wrap:balance}
+h1 span{font-weight:400;color:var(--soft)}
+.pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pair label{font-size:14px;color:var(--soft)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding:12px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{margin:0 0 10px;font-size:20px}
+.timer{padding:0;overflow:hidden}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;color:#FBFBF8;transition:background-color .4s}
+.turn.a{background:var(--green)}.turn.b{background:var(--red)}
+.turn b{font-size:20px}.turn small{font-size:14px;opacity:.9}
+.clock{font-size:clamp(72px,14vw,150px);font-weight:700;line-height:1;text-align:center;padding:26px 16px 10px;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);margin:0 22px;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .5s linear}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:10px 16px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 22px 22px}
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.go{background:var(--green);border-color:var(--green);color:#FBFBF8;width:100%}
+.btn.off{opacity:.45;pointer-events:none}
+.topic q{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.3;quotes:"“" "”";margin:6px 0 16px;min-height:2.6em}
+.topic .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topic .meta span{font-size:14px;color:var(--soft)}
+.side{display:grid;gap:20px;align-content:start}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:14px;color:var(--soft)}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:4px 0 0}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+a{color:var(--green);font-weight:600}
+.ph{background:var(--hl);padding:2px 6px;border-radius:4px;font-weight:600;white-space:nowrap}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.rate button{width:48px;padding:0}
+.rate button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#1A1A1A}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;font-size:13px;color:var(--soft)}
+.flash{animation:fl .6s 3}
+@keyframes fl{50%{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}.bar i,.turn{transition:none}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header>
+  <h1><a href="index.html" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px"><img src="assets/logo.svg" alt="" width="44" height="38"><b>Lingua<b style="color:#009246">Match</b></b></a> <span>· halaman sesi</span></h1>
+  <div class="pair">
+    <label for="langA">Kamu latihan bahasa</label>
+    <select id="langA"><option value="en">English</option><option value="ja">日本語 (Jepang)</option><option value="ko">한국어 (Korea)</option></select>
+    <label for="mins">Menit per giliran</label>
+    <select id="mins"><option>5</option><option selected>10</option><option>15</option></select>
+  </div>
+</header>
+
+<main>
+  <div style="display:grid;gap:20px;align-content:start">
+    <section class="card timer" aria-label="Timer giliran bahasa">
+      <div class="turn a" id="turn"><div><small>Giliran sekarang</small><br><b id="turnName">English</b></div><small id="turnWho">Giliran kamu latihan, partner bantuin</small></div>
+      <div class="clock" id="clock" aria-live="polite">10:00</div>
+      <div class="bar"><i id="prog"></i></div>
+      <p class="hint" id="hint">Pencet Mulai kalau kalian berdua udah nyambung di call.</p>
+      <div class="row">
+        <button class="main" id="start">Mulai</button>
+        <button id="swap">Gantian</button>
+        <button id="reset">Ulang dari awal</button>
+      </div>
+    </section>
+
+    <section class="card topic" aria-label="Ice breaker">
+      <h2>Ide topik obrolan</h2>
+      <q id="q"></q>
+      <div class="meta"><span id="qInfo"></span><button id="next">Ganti topik</button></div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <section class="card">
+      <h2>Masuk ke call</h2>
+      <div class="field">
+        <label for="link">Tempel link Google Meet yang dikirim tim</label>
+        <input id="link" type="url" inputmode="url" placeholder="https://meet.google.com/…" autocomplete="off">
+      </div>
+      <a class="btn go off" id="go" target="_blank" rel="noopener noreferrer" aria-disabled="true">Buka Google Meet</a>
+      <p class="err" id="linkErr"></p>
+    </section>
+
+    <section class="card">
+      <h2>Aturan main</h2>
+      <ul>
+        <li>Tetap sopan, hindari topik SARA dan yang terlalu pribadi.</li>
+        <li>Kalau partner salah ngomong, bantu benerin, jangan diketawain.</li>
+        <li>Pakai bahasa sesuai giliran di timer.</li>
+        <li>Khusus 18+ (dicek menggunakan KTM).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Ngerasa nggak nyaman?</h2>
+      <p style="margin:0">Langsung aja tutup call-nya, terus laporin lewat <span data-link="lapor" data-text="form laporan">form laporan</span>. Kami tindak lanjuti maksimal 24 jam.</p>
+    </section>
+
+    <section class="card">
+      <h2>Habis ngobrol</h2>
+      <p style="margin:0">Tadi seberapa pede kamu waktu ngobrol?</p>
+      <div class="rate" id="rate" role="group" aria-label="Skala percaya diri 1 sampai 5"></div>
+      <p class="note" id="rateMsg">1 = nggak pede sama sekali, 5 = pede banget.</p>
+      <p style="margin:10px 0 0">Jangan lupa isi <span data-link="feedback" data-text="form feedback">form feedback</span> juga, bentar kok.</p>
+    </section>
+  </aside>
+</main>
+<footer>Tips: yang dari Indonesia buka halaman ini, terus share screen di Google Meet. Jadi kalian berdua bisa lihat timer dan topik yang sama. · <a href="index.html" style="color:inherit">Kembali ke beranda</a></footer>
+
+<script>
+{
+const LANG = {
+  en: { name: "English", q: ["What is your favourite food from your hometown?", "What do you usually do on weekends?", "What is one place in your country I should visit?", "What was the last movie or series you enjoyed?", "What is a typical breakfast where you live?", "What are you studying, and why did you choose it?", "What is a festival or holiday you love?", "If you could live in another city, where would it be?", "What is something people often misunderstand about your country?", "What music are you listening to these days?"] },
+  ja: { name: "日本語", q: ["地元の好きな食べ物は何ですか？", "週末はたいてい何をしますか？", "あなたの国でおすすめの場所はどこですか？", "最近見た映画やドラマは何ですか？", "何を勉強していますか？"] },
+  ko: { name: "한국어", q: ["고향에서 제일 좋아하는 음식은 뭐예요?", "주말에 보통 뭐 해요?", "한국에서 꼭 가 봐야 할 곳은 어디예요?", "요즘 어떤 음악을 들어요?", "무엇을 공부하고 있어요?"] }
+};
+const ID = { name: "Bahasa Indonesia", q: ["Apa makanan khas daerahmu yang paling kamu suka?", "Biasanya kamu ngapain di akhir pekan?", "Tempat di Indonesia mana yang paling ingin kamu kunjungi?", "Apa hal paling mengejutkan saat pertama kali ke Indonesia?", "Kata bahasa Indonesia apa yang menurutmu paling lucu?", "Kamu sedang kuliah apa, dan kenapa memilih itu?", "Festival atau hari libur apa yang kamu suka?", "Apa kebiasaan orang Indonesia yang menurutmu unik?", "Kalau bisa tinggal di kota lain, kamu pilih mana?", "Musik apa yang sering kamu dengar akhir-akhir ini?"] };
+
+const $ = (id) => document.getElementById(id);
+let phase = 0, left = 600, total = 600, running = false, tick = null, qIdx = { a: 0, b: 0 }, audio = null;
+
+const cur = () => phase === 0 ? LANG[$("langA").value] : ID;
+const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+
+function paint() {
+  const L = cur();
+  $("turn").className = "turn " + (phase === 0 ? "a" : "b");
+  $("turnName").textContent = L.name;
+  $("turnWho").textContent = phase === 0 ? "Giliran kamu latihan, partner bantuin" : "Giliran partner latihan, kamu bantuin";
+  $("clock").textContent = fmt(left);
+  $("prog").style.width = ((total - left) / total * 100) + "%";
+  $("start").textContent = running ? "Jeda" : (left < total || phase === 1 ? "Lanjut" : "Mulai");
+  showQ();
+}
+function showQ() {
+  const L = cur(), k = phase === 0 ? "a" : "b";
+  $("q").textContent = L.q[qIdx[k] % L.q.length];
+  $("qInfo").textContent = "Topik dalam " + L.name + " · " + (qIdx[k] % L.q.length + 1) + "/" + L.q.length;
+}
+function beep() {
+  try {
+    if (!audio) return;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = 880; g.gain.value = 0.15;
+    o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.4);
+  } catch (e) { /* sound not allowed: the flash still shows */ }
+}
+function endPhase() {
+  beep();
+  const t = $("turn"); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+  if (phase === 0) {
+    phase = 1; left = total;
+    $("hint").textContent = "Waktunya gantian! Sekarang partner yang latihan.";
+  } else {
+    stop(); left = 0;
+    $("hint").textContent = "Udah selesai! Jangan lupa isi seberapa pede kamu tadi, ya.";
+  }
+  paint();
+}
+function stop() { running = false; clearInterval(tick); tick = null; }
+function start() {
+  if (left === 0) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume && audio.resume(); } catch (e) { audio = null; }
+  running = true;
+  $("hint").textContent = "Timer jalan. Ngobrol pakai bahasa sesuai giliran, ya.";
+  tick = setInterval(() => { left = Math.max(0, left - 1); if (left === 0) endPhase(); else paint(); }, 1000);
+  paint();
+}
+function reset() {
+  stop(); phase = 0; total = +$("mins").value * 60; left = total;
+  $("hint").textContent = "Pencet Mulai kalau kalian berdua udah nyambung di call.";
+  paint();
+}
+
+$("start").addEventListener("click", () => { running ? (stop(), $("hint").textContent = "Timer dijeda.", paint()) : start(); });
+$("swap").addEventListener("click", () => { if (phase === 0) endPhase(); else { phase = 0; left = total; paint(); } });
+$("reset").addEventListener("click", reset);
+$("mins").addEventListener("change", reset);
+$("langA").addEventListener("change", () => { qIdx.a = 0; paint(); });
+$("next").addEventListener("click", () => { qIdx[phase === 0 ? "a" : "b"]++; showQ(); });
+
+$("link").addEventListener("input", () => {
+  const v = $("link").value.trim(), go = $("go"); let ok = false;
+  try { const u = new URL(v); ok = u.protocol === "https:"; } catch (e) {}
+  if (ok) { go.href = v; go.classList.remove("off"); go.removeAttribute("aria-disabled"); $("linkErr").textContent = ""; }
+  else { go.removeAttribute("href"); go.classList.add("off"); go.setAttribute("aria-disabled", "true"); $("linkErr").textContent = v ? "Link-nya harus diawali https://" : ""; }
+});
+
+$("rate").innerHTML = [1, 2, 3, 4, 5].map((n) => '<button type="button" aria-pressed="false" data-n="' + n + '">' + n + '</button>').join("");
+$("rate").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("rate").children) x.setAttribute("aria-pressed", String(x === b));
+  $("rateMsg").textContent = "Kamu pilih " + b.dataset.n + ". Angka ini tulis juga di form feedback, ya.";
+});
+
+reset();
+}
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/links.js"></script>
+</body>
+</html>
