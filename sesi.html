@@ -64,7 +64,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;font-size:13p
 @keyframes fl{50%{filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}.bar i,.turn{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/gerak.css">
+<link rel="stylesheet" href="assets/animasi.css">
 </head>
 <body>
 <div class="flag"></div>
@@ -177,7 +177,7 @@ function beep() {
 }
 function endPhase() {
   beep();
-  const t = $("turn"); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash");
+  const t = $("turn"); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); t.classList.remove("ganti"); void t.offsetWidth; t.classList.add("ganti");
   if (phase === 0) {
     phase = 1; left = total;
     $("hint").textContent = "Waktunya gantian! Sekarang partner yang latihan.";
@@ -187,7 +187,7 @@ function endPhase() {
   }
   paint();
 }
-function stop() { running = false; clearInterval(tick); tick = null; }
+function stop() { running = false; clearInterval(tick); tick = null; $("clock").classList.remove("jalan"); }
 function start() {
   if (left === 0) return;
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume && audio.resume(); } catch (e) { audio = null; }
@@ -229,5 +229,6 @@ reset();
 </script>
 <script src="assets/config.js"></script>
 <script src="assets/links.js"></script>
+<script src="assets/animasi.js"></script>
 </body>
 </html>
