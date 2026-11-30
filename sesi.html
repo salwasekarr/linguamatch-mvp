@@ -64,6 +64,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;font-size:13p
 @keyframes fl{50%{filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}.bar i,.turn{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/gerak.css">
 </head>
 <body>
 <div class="flag"></div>
@@ -163,6 +164,7 @@ function paint() {
 function showQ() {
   const L = cur(), k = phase === 0 ? "a" : "b";
   $("q").textContent = L.q[qIdx[k] % L.q.length];
+  const qe = $("q"); qe.classList.remove("baru"); void qe.offsetWidth; qe.classList.add("baru");
   $("qInfo").textContent = "Topik dalam " + L.name + " · " + (qIdx[k] % L.q.length + 1) + "/" + L.q.length;
 }
 function beep() {
@@ -191,6 +193,7 @@ function start() {
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume && audio.resume(); } catch (e) { audio = null; }
   running = true;
   $("hint").textContent = "Timer jalan. Ngobrol pakai bahasa sesuai giliran, ya.";
+  const ce = $("clock"); ce.classList.remove("jalan"); void ce.offsetWidth; ce.classList.add("jalan");
   tick = setInterval(() => { left = Math.max(0, left - 1); if (left === 0) endPhase(); else paint(); }, 1000);
   paint();
 }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 100" role="img" aria-label="Logo LinguaMatch: dua balon obrolan hijau dan merah yang saling bertemu">
+  <defs>
+    <clipPath id="a"><rect x="6" y="8" width="66" height="50" rx="17"/></clipPath>
+  </defs>
+  <rect x="6" y="8" width="66" height="50" rx="17" fill="#009246"/>
+  <path d="M20 54 L12 78 L38 56 Z" fill="#009246"/>
+  <rect x="44" y="30" width="66" height="50" rx="17" fill="#D74353"/>
+  <path d="M96 76 L104 96 L80 78 Z" fill="#D74353"/>
+  <rect x="44" y="30" width="66" height="50" rx="17" fill="#FAD847" clip-path="url(#a)"/>
+  
+  
+  
+  
+</svg>

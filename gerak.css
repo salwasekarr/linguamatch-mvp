@@ -1,0 +1,41 @@
+/* LinguaMatch: efek gerak (hover, pencet, muncul). Dimatikan otomatis kalau perangkat minta "kurangi animasi". */
+@media (prefers-reduced-motion: no-preference){
+  /* tombol: naik sedikit saat disorot, mengecil saat dipencet */
+  .btn,button{transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background-color .2s,border-color .2s,filter .2s}
+  .btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(0 0 0 / .12)}
+  .btn.primary:hover,.btn.go:hover,button.main:hover{filter:brightness(1.08)}
+  .btn:active,button:active{transform:translateY(0) scale(.95);box-shadow:none;transition-duration:.06s}
+
+  /* kartu "Cara kerja" ikut terangkat */
+  .grid3 .card{transition:transform .25s ease,box-shadow .25s ease}
+  .grid3 .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgb(0 0 0 / .08)}
+  .grid3 .card:hover .num{animation:pop .4s ease}
+
+  /* garis bawah menu yang memanjang */
+  nav .links a{background:linear-gradient(var(--green),var(--green)) left bottom/0 2px no-repeat;transition:background-size .25s ease}
+  nav .links a:hover{text-decoration:none;background-size:100% 2px}
+
+  /* logo goyang kecil saat disorot */
+  nav .brand img,h1 a img{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  nav .brand:hover img,h1 a:hover img{transform:rotate(-8deg) scale(1.08)}
+
+  /* FAQ: pertanyaan jadi hijau saat disorot, jawaban muncul halus */
+  .faq summary{transition:color .2s}
+  .faq summary:hover{color:var(--green)}
+  .faq details[open] p{animation:naik .3s ease}
+
+  /* bagian atas muncul pelan saat halaman dibuka */
+  .hero>div{animation:naik .6s ease both}
+  .hero .scene{animation:naik .6s .15s ease both}
+  .scene g:nth-of-type(1){animation:ngambang 4s ease-in-out infinite}
+  .scene g:nth-of-type(2){animation:ngambang 4s 2s ease-in-out infinite}
+
+  /* halaman sesi: angka rating "pop" saat dipilih, topik baru muncul halus */
+  .rate button[aria-pressed=true]{animation:pop .35s ease}
+  .topic q.baru{animation:naik .35s ease}
+  .clock.jalan{animation:denyut 1s ease}
+}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ngambang{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes denyut{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
